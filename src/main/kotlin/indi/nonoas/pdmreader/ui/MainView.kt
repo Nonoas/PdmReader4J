@@ -308,7 +308,7 @@ class MainView(
         val brandBlock = HBox(
             10.0,
             Label("PDM").apply {
-                styleClass.add("brand-mark")
+                styleClass.addAll("brand-mark", "theme-surface")
             },
             VBox(
                 2.0,
@@ -323,7 +323,7 @@ class MainView(
         }
 
         val previewChip = Label("JavaFX 25 Preview").apply {
-            styleClass.add("window-pill")
+            styleClass.addAll("window-pill", "theme-surface")
         }
 
         return (stage as AppStage).headerBar.apply {
@@ -349,7 +349,7 @@ class MainView(
             contentWrapper,
         ).apply {
             styleClass.add("panel-section")
-            styleClass.add("panel-surface")
+            styleClass.addAll("panel-surface", "theme-surface")
             VBox.setVgrow(contentWrapper, Priority.ALWAYS)
         }
     }
@@ -380,7 +380,7 @@ class MainView(
                     }
 
                     private val contentCard = VBox(2.0, titleRow, metaLabel).apply {
-                        styleClass.add("list-item-box")
+                        styleClass.addAll("list-item-box", "theme-surface")
                     }
 
                     private val contentBox = StackPane(contentCard)

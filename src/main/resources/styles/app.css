@@ -2,21 +2,49 @@
 .app-shell {
     -fx-font-smoothing-type: lcd;
     -app-surface: -color-bg-default;
-    -app-surface-alt: -color-cell-bg-selected;
-    -app-surface-muted: -color-bg-default;
+    -app-surface-alt: -color-bg-subtle;
     -app-border: -color-border-default;
-    -app-border-strong: -color-border-default;
     -app-text: -color-fg-default;
     -app-text-muted: -color-fg-muted;
     -app-text-subtle: -color-fg-subtle;
     -app-accent: -color-accent-emphasis;
-    /*    -app-accent-hover: -color-accent-fg;*/
-    /*    -app-accent-pressed: -color-accent-6;*/
     -app-selection: -color-cell-bg-selected;
+    -app-hover: -color-accent-subtle;
+    -app-badge-table: -color-accent-fg;
+    -app-badge-column: -color-warning-fg;
+    -app-ddl-keyword: -color-accent-fg;
+    -app-ddl-type: -color-success-fg;
+    -app-ddl-number: -color-warning-fg;
+    -app-ddl-string: -color-success-fg;
+    -app-ddl-selection: -color-accent-muted;
+    -app-scroll-thumb: -color-neutral-emphasis;
+    -app-scroll-thumb-hover: -color-fg-muted;
     -fx-font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
     -fx-font-size: 13px;
-    /*    -fx-background-color: -color-bg-default;*/
-    /*    -fx-text-fill: -app-text;*/
+}
+
+/* JavaFX corner radii cannot resolve numeric lookups; keep theme sizes here. */
+.theme-surface {
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-color: -app-border;
+    -fx-border-width: 1;
+}
+
+.theme-claude .theme-surface {
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+}
+
+.theme-cupertino .theme-surface,
+.theme-dracula .theme-surface {
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.theme-nord .theme-surface {
+    -fx-background-radius: 1px;
+    -fx-border-radius: 1px;
 }
 
 .table-tab-pane,
@@ -77,13 +105,6 @@
     -fx-border-width: 0;
 }
 
-
-/*.top-shell {*/
-/*    -fx-background-color: linear-gradient(to bottom, -app-surface 0%, -app-surface-alt 100%);*/
-/*    -fx-border-color: transparent transparent -app-border transparent;*/
-/*    -fx-border-width: 0 0 1 0;*/
-/*}*/
-
 .window-header {
     -fx-background-color: transparent;
     -fx-border-color: transparent transparent -app-border transparent;
@@ -100,10 +121,6 @@
 
 .brand-mark {
     -fx-background-color: -app-surface-alt;
-    -fx-background-radius: 10;
-    -fx-border-color: -app-border;
-    -fx-border-radius: 10;
-    -fx-border-width: 1;
     -fx-padding: 5 8 5 8;
     -fx-font-size: 11px;
     -fx-font-weight: 800;
@@ -123,63 +140,22 @@
 
 .window-pill {
     -fx-background-color: -app-surface;
-    -fx-background-radius: 999;
-    -fx-border-color: -app-border;
-    -fx-border-radius: 999;
-    -fx-border-width: 1;
     -fx-padding: 4 10 4 10;
     -fx-font-size: 11px;
     -fx-font-weight: 700;
     -fx-text-fill: -app-text-muted;
 }
 
-.toolbar-strip {
-
-}
-
 .button {
     -fx-cursor: hand;
 }
 
-.text-field,
-.text-area,
-.combo-box-base {
-    /*-fx-background-color: -app-surface;*/
-    /*-fx-background-radius: 10;*/
-    /*-fx-border-color: -app-border;*/
-    -fx-border-radius: 10;
-    /*-fx-border-width: 1;*/
-    /*-fx-padding: 7 10 7 10;*/
-    /*-fx-text-fill: -app-text;*/
-    /*-fx-prompt-text-fill: -app-text-subtle;*/
-    /*-fx-highlight-fill: -app-accent;*/
-    /*-fx-highlight-text-fill: -color-fg-emphasis;*/
-}
-
-/*.text-field:focused,*/
-/*.text-area:focused,*/
-/*.combo-box-base:focused {*/
-/*    -fx-border-color: -app-accent;*/
-/*    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 12, 0.15, 0, 2);*/
-/*}*/
-
-/*.toolbar-group {*/
-/*    -fx-alignment: center-left;*/
-/*}*/
-
-/*.field-label {*/
-/*    -fx-font-size: 11px;*/
-/*    -fx-font-weight: 700;*/
-/*    -fx-text-fill: -app-text-muted;*/
-/*}*/
-
-
 .sidebar-panel {
-    -fx-padding: 0 6 0 0
+    -fx-padding: 0 6 0 0;
 }
 
 .detail-panel {
-    -fx-padding: 0 0 0 6
+    -fx-padding: 0 0 0 6;
 }
 
 .workspace-split {
@@ -207,21 +183,21 @@
     -fx-text-fill: -app-text-subtle;
 }
 
-.panel-surface,
-.detail-header {
-    -fx-border-color: -app-border;
-    -fx-border-width: 1;
-}
-
 .content-tabs > .tab-content-area {
     -fx-background-color: transparent;
-    -fx-border-color: -app-border;
-    -fx-border-width: 1;
+    -fx-border-width: 0;
     -fx-padding: 0;
 }
 
-.panel-surface {
-    -fx-padding: 10px
+.panel-surface,
+.detail-header {
+    -fx-background-color: -app-surface;
+    -fx-padding: 10px;
+}
+
+.rounded-content {
+    -fx-background-color: -app-surface;
+    -fx-padding: 0;
 }
 
 .copyable-label-menu,
@@ -230,105 +206,58 @@
     -fx-font-weight: 100;
 }
 
-/*.detail-meta,*/
-/*.detail-comment {*/
-/*    -fx-font-size: 12px;*/
-/*    -fx-text-fill: -app-text-muted;*/
-/*}*/
-
-/*.detail-comment {*/
-/*    -fx-line-spacing: 1px;*/
-/*}*/
-
-/*.content-tabs {*/
-/*    -fx-background-color: transparent;*/
-/*    -fx-padding: 0;*/
-/*}*/
-
-/*.content-tabs > .tab-header-area {*/
-/*    -fx-background-color: transparent;*/
-/*    -fx-padding: 0 0 6 0;*/
-/*}*/
-
-/*.content-tabs > .tab-header-area > .tab-header-background {*/
-/*    -fx-background-color: transparent;*/
-/*}*/
-
-/*.content-tabs > .tab-header-area > .headers-region {*/
-/*    -fx-padding: 0;*/
-/*}*/
-
-/*.content-tabs > .tab-header-area > .headers-region > .tab {*/
-/*    -fx-background-color: -app-surface;*/
-/*    -fx-background-radius: 999;*/
-/*    -fx-border-color: -app-border;*/
-/*    -fx-border-radius: 999;*/
-/*    -fx-border-width: 1;*/
-/*    -fx-padding: 5 12 5 12;*/
-/*}*/
-
-/*.content-tabs > .tab-header-area > .headers-region > .tab:selected {*/
-/*    -fx-background-color: -app-surface-alt;*/
-/*    -fx-border-color: -app-border-strong;*/
-/*}*/
-
-/*.content-tabs > .tab-header-area > .headers-region > .tab .tab-label {*/
-/*    -fx-font-size: 12px;*/
-/*    -fx-font-weight: 700;*/
-/*    -fx-text-fill: -app-text-muted;*/
-/*}*/
-
-/*.content-tabs > .tab-header-area > .headers-region > .tab:selected .tab-label {*/
-/*    -fx-text-fill: -app-text;*/
-/*}*/
-
-/*.content-tabs > .tab-content-area {*/
-/*    -fx-padding: 0;*/
-/*}*/
-
 .compact-list,
 .compact-tree,
-.data-table,
-.code-area {
+.data-table {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-padding: 0;
     -fx-border-color: transparent;
 }
 
-/*.compact-list .virtual-flow,*/
-/*.compact-list .clipped-container,*/
-/*.compact-list .sheet,*/
-/*.compact-tree .virtual-flow,*/
-/*.compact-tree .clipped-container,*/
-/*.compact-tree .sheet,*/
-/*.data-table .virtual-flow,*/
-/*.data-table .clipped-container,*/
-/*.data-table .sheet {*/
-/*    -fx-background-color: transparent;*/
-/*}*/
+.ddl-code {
+    -fx-background-color: -app-surface;
+    -fx-padding: 10 14;
+}
 
-/*.compact-list .placeholder .label,*/
-/*.tree-placeholder,*/
-/*.data-table .placeholder .label {*/
-/*    -fx-padding: 16;*/
-/*    -fx-text-fill: -app-text-subtle;*/
-/*}*/
+.styled-text-area.ddl-code .paragraph-box {
+    -fx-padding: 2 0;
+}
 
-/*.list-cell,*/
-/*.tree-cell {*/
-/*    -fx-background-color: transparent;*/
-/*    -fx-padding: 0;*/
-/*    -fx-cell-size: -1;*/
-/*}*/
+.ddl-code .text {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 15px;
+    -fx-fill: -app-text;
+}
 
-/*.compact-tree > .virtual-flow > .clipped-container > .sheet > .tree-cell > .tree-disclosure-node {*/
-/*    -fx-padding: 0 0 0 8;*/
-/*}*/
+.ddl-code .ddl-keyword {
+    -fx-fill: -app-ddl-keyword;
+    -fx-font-weight: bold;
+}
 
-/*.compact-tree > .virtual-flow > .clipped-container > .sheet > .tree-cell > .tree-disclosure-node > .arrow {*/
-/*    -fx-background-color: -app-text-subtle;*/
-/*}*/
+.ddl-code .ddl-type {
+    -fx-fill: -app-ddl-type;
+}
+
+.ddl-code .ddl-number {
+    -fx-fill: -app-ddl-number;
+}
+
+.ddl-code .ddl-string {
+    -fx-fill: -app-ddl-string;
+}
+
+.ddl-code .ddl-comment {
+    -fx-fill: -app-text-muted;
+}
+
+.ddl-code .selection {
+    -fx-fill: -app-ddl-selection;
+}
+
+.ddl-code .caret {
+    -fx-stroke: -app-text;
+}
 
 .list-item-title {
     -fx-font-size: 13px;
@@ -342,11 +271,11 @@
 }
 
 .type-badge.table-type {
-    -fx-text-fill: #3b82f6;
+    -fx-text-fill: -app-badge-table;
 }
 
 .type-badge.column-type {
-    -fx-text-fill: #f59e0b;
+    -fx-text-fill: -app-badge-column;
 }
 
 .list-item-meta {
@@ -355,11 +284,7 @@
 }
 
 .list-item-box {
-    -fx-background-color: -color-bg-default;
-    -fx-background-radius: 8px;
-    -fx-border-color: -app-border;
-    -fx-border-radius: 8px;
-    -fx-border-width: 1px;
+    -fx-background-color: -app-surface;
     -fx-padding: 8px 12px;
     -fx-spacing: 3px;
 }
@@ -370,11 +295,15 @@
 }
 
 .navigation-list .list-cell:filled:hover .list-item-box {
-    -fx-background-color: derive(-color-cell-bg-selected, 3%);
+    -fx-background-color: -app-hover;
 }
 
 .navigation-list .list-cell:filled:selected .list-item-box {
-    -fx-background-color: -color-cell-bg-selected;
+    -fx-background-color: -app-selection;
+}
+
+.navigation-list:focused .list-cell:filled:selected .list-item-box {
+    -fx-border-color: -app-accent;
 }
 
 .pagination-bar {
@@ -413,34 +342,6 @@
     -fx-text-fill: -app-text-muted;
 }
 
-/*.combo-box-popup .list-view {*/
-/*    -fx-background-color: -app-surface;*/
-/*    -fx-background-radius: 12;*/
-/*    -fx-border-color: -app-border;*/
-/*    -fx-border-radius: 12;*/
-/*    -fx-border-width: 1;*/
-/*    -fx-padding: 4;*/
-/*}*/
-
-/*.combo-box-popup .list-cell {*/
-/*    -fx-background-color: transparent;*/
-/*}*/
-
-/*.combo-box-popup .list-cell > .label {*/
-/*    -fx-padding: 6 8 6 8;*/
-/*    -fx-font-size: 12px;*/
-/*    -fx-text-fill: -app-text;*/
-/*}*/
-
-/*.combo-box-popup .list-cell:hover {*/
-/*    -fx-background-radius: 8;*/
-/*}*/
-
-/*.combo-box-popup .list-cell:selected {*/
-/*    -fx-background-color: -app-selection;*/
-/*    -fx-background-radius: 8;*/
-/*}*/
-
 .scroll-bar {
     -fx-background-color: transparent;
 }
@@ -452,7 +353,6 @@
 
 .scroll-bar .thumb {
     -fx-background-color: transparent;
-    -fx-background-radius: 999;
 }
 
 .scroll-pane:hover .scroll-bar .thumb,
@@ -460,14 +360,15 @@
 .tree-view:hover .scroll-bar .thumb,
 .table-view:hover .scroll-bar .thumb,
 .text-area:hover .scroll-bar .thumb,
+.ddl-pane:hover .scroll-bar .thumb,
 .scroll-bar:hover .thumb,
 .scroll-bar .thumb:pressed {
-    -fx-background-color: rgba(128, 128, 128, 0.3);
+    -fx-background-color: -app-scroll-thumb;
 }
 
 .scroll-bar .thumb:hover,
 .scroll-bar .thumb:pressed {
-    -fx-background-color: rgba(128, 128, 128, 0.5);
+    -fx-background-color: -app-scroll-thumb-hover;
 }
 
 .scroll-bar .increment-button,

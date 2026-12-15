@@ -14,6 +14,9 @@ class AppThemeManager(
 ) {
     companion object {
         private const val THEME_CONFIG_KEY = "app.theme"
+        private val SHAPE_STYLE_CLASSES = setOf(
+            "theme-claude", "theme-cupertino", "theme-dracula", "theme-nord", "theme-primer"
+        )
     }
 
     private val availableThemes = listOf(
@@ -69,7 +72,18 @@ class AppThemeManager(
     private fun applyTheme(scene: Scene, theme: Theme) {
         Application.setUserAgentStylesheet(theme.userAgentStylesheet)
         scene.fill = Color.TRANSPARENT
-        scene.root?.applyCss()
-        scene.root?.requestLayout()
+        scene.root?.let { root ->
+            val shapeStyleClass = when (theme) {
+                is Claude -> "theme-claude"
+                is CupertinoDark, is CupertinoLight -> "theme-cupertino"
+                is Dracula -> "theme-dracula"
+                is NordDark, is NordLight -> "theme-nord"
+                else -> "theme-primer"
+            }
+            root.styleClass.removeAll(SHAPE_STYLE_CLASSES)
+            root.styleClass.add(shapeStyleClass)
+            root.applyCss()
+            root.requestLayout()
+        }
     }
 }

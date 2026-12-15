@@ -128,14 +128,6 @@ class TableDetailTab(
 
     private fun buildContent(): Node {
         val columnsTable = createColumnsTable()
-        val ddlArea = TextArea().apply {
-            isEditable = false
-            isWrapText = false
-            promptText = "选择表后在这里预览生成的 DDL。"
-            textProperty().bind(ddlText)
-            styleClass.add("code-area")
-            VBox.setVgrow(this, Priority.ALWAYS)
-        }
 
         val headerBox = VBox(
             4.0,
@@ -150,12 +142,12 @@ class TableDetailTab(
             },
         ).apply {
             padding = MainView.SECTION_PADDING
-            styleClass.add("detail-header")
+            styleClass.addAll("detail-header", "theme-surface")
         }
 
         val detailTabs = TabPane(
-            Tab("字段", columnsTable).apply { isClosable = false },
-            Tab("DDL", ddlArea).apply { isClosable = false }
+            Tab("字段", RoundedContentPane(columnsTable)).apply { isClosable = false },
+            DdlPreviewTab(this, ddlText)
         ).apply {
             tabClosingPolicy = TabPane.TabClosingPolicy.UNAVAILABLE
             styleClass.add("content-tabs")

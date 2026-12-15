@@ -3,7 +3,7 @@ package indi.nonoas.pdmreader.ddl
 import indi.nonoas.pdmreader.model.PdmColumnDetail
 import indi.nonoas.pdmreader.model.PdmTableDetails
 import kotlin.test.Test
-import kotlin.test.assertTrue
+import kotlin.test.assertEquals
 
 class DdlGeneratorTest {
     private val ddlGenerator = DdlGenerator()
@@ -55,9 +55,15 @@ class DdlGeneratorTest {
             )
         )
 
-        assertTrue(ddl.contains("CREATE TABLE SAMPLE_TABLE"))
-        assertTrue(ddl.contains("ID NUMBER(18,0) NOT NULL"))
-        assertTrue(ddl.contains("NAME VARCHAR2(64) DEFAULT 'UNKNOWN'"))
-        assertTrue(ddl.contains("PRIMARY KEY (ID)"))
+        assertEquals(
+            """
+            CREATE TABLE SAMPLE_TABLE (
+                ID    NUMBER(18, 0)  NOT NULL,
+                NAME  VARCHAR2(64)   DEFAULT 'UNKNOWN',
+                PRIMARY KEY (ID)
+            );
+            """.trimIndent(),
+            ddl,
+        )
     }
 }

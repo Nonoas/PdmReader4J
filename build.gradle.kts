@@ -50,6 +50,8 @@ dependencies {
     implementation(kotlin("stdlib"))
     implementation("com.h2database:h2:2.3.232")
     implementation("io.github.nonoas:jfx-flat-ui:2.0.0-SNAPSHOT")
+    implementation("org.fxmisc.richtext:richtextfx:0.11.7")
+    implementation("com.github.vertical-blank:sql-formatter:2.0.5")
     implementation("org.json:json:20240303")
     implementation("org.slf4j:slf4j-api:2.0.13")
     implementation("ch.qos.logback:logback-classic:1.5.6")
